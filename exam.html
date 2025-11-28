@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body align="center">
+
+<h3>Image Upload & Preview</h3>
+
+<input type="file" id="f" accept="image/*"><br><br>
+<img id="p" width="200" height="200" style="display:none;border:2px solid">
+
+<button onclick="clr()">Remove</button>
+
+<script>
+let f=document.getElementById("f");
+let p=document.getElementById("p");
+
+if(localStorage.i){ p.src=localStorage.i; p.style.display="block"; }
+
+f.onchange=()=>{
+ let r=new FileReader();
+ r.onload=e=>{ p.src=e.target.result; p.style.display="block";
+               localStorage.i=e.target.result; }
+ r.readAsDataURL(f.files[0]);
+}
+
+function clr(){ p.style.display="none"; localStorage.removeItem("i"); }
+</script>
+
+</body>
+</html>
